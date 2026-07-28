@@ -12,7 +12,7 @@ Typing Race Java adalah aplikasi balap mengetik multiplayer real-time yang dibua
 
 ### Teknologi
 
-Java, Spring Boot, WebSocket, HTML, CSS, JavaScript, dan Maven.
+Java, WebSocket, dan Maven.
 
 ### Cara Menjalankan
 
@@ -32,7 +32,7 @@ Typing Race Java is a real-time multiplayer typing race application built using 
 
 ### Technologies
 
-Java, Spring Boot, WebSocket, HTML, CSS, JavaScript, and Maven.
+Java, WebSocket, and Maven.
 
 ### How to Run
 
