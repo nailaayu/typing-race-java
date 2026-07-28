@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="aurora">
+<head>
+    <meta charset="UTF-8">
+
+    <title>Ketik Bareng</title>
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css?v=12"
+    >
+</head>
+
+<body>
+<main class="app">
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">
+                KB
+            </div>
+
+            <div>
+                <h1>
+                    Ketik Bareng
+                </h1>
+
+                <p>
+                    Typing race multiplayer
+                </p>
+            </div>
+        </div>
+
+        <div class="topbar-controls">
+            <div
+                class="sound-control"
+                aria-label="Pengaturan efek suara"
+            >
+                <button
+                    id="soundToggleButton"
+                    class="sound-toggle-button"
+                    type="button"
+                    aria-pressed="true"
+                    onclick="toggleRaceSound()"
+                >
+                    Suara Aktif
+                </button>
+
+                <div class="sound-volume-group">
+                    <label for="soundVolumeRange">
+                        Volume
+                    </label>
+
+                    <input
+                        id="soundVolumeRange"
+                        class="sound-volume-range"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="5"
+                        value="45"
+                        oninput="changeRaceSoundVolume(this.value)"
+                    >
+                </div>
+
+                <span
+                    id="soundStatusText"
+                    class="sound-status-text"
+                >
+                    Volume 45%
+                </span>
+            </div>
+
+            <label class="theme-picker">
+                <span>
+                    Tema
+                </span>
+
+                <select
+                    id="themeSelect"
+                    onchange="changeTheme(this.value)"
+                >
+                    <option value="aurora">
+                        Aurora
+                    </option>
+
+                    <option value="sunset">
+                        Senja
+                    </option>
+
+                    <option value="forest">
+                        Rimba
+                    </option>
+
+                    <option value="midnight">
+                        Tengah Malam
+                    </option>
+                </select>
+            </label>
+        </div>
+    </header>
+
+    <section
+        id="joinBox"
+        class="panel join-panel"
+    >
+        <div class="join-copy">
+            <span class="eyebrow">
+                Mulai bermain
+            </span>
+
+            <h2>
+                Buat atau gabung room
+            </h2>
+
+            <p>
+                Masukkan nama, lalu buat room baru atau
+                bergabung menggunakan kode dari teman.
+            </p>
+        </div>
+
+        <div class="room-form">
+            <label
+                class="field-label"
+                for="nameInput"
+            >
+                Nama pemain
+            </label>
+
+            <input
+                type="text"
+                id="nameInput"
+                maxlength="20"
+                placeholder="Masukkan nama"
+                autocomplete="off"
+            >
+
+            <button
+                id="createRoomButton"
+                class="create-room-button"
+                onclick="createRoom()"
+            >
+                Buat Room
+            </button>
+
+            <div class="room-divider">
+                <span>
+                    Gabung dengan kode room
+                </span>
+            </div>
+
+            <label
+                class="field-label"
+                for="roomCodeInput"
+            >
+                Kode room
+            </label>
+
+            <div class="join-room-row">
+                <input
+                    type="text"
+                    id="roomCodeInput"
+                    class="room-code-input"
+                    maxlength="6"
+                    placeholder="Masukkan kode"
+                    autocomplete="off"
+                    spellcheck="false"
+                    oninput="formatRoomCodeInput()"
+                >
+
+                <button
+                    id="joinRoomButton"
+                    class="secondary"
+                    onclick="joinRoom()"
+                >
+                    Masuk Room
+                </button>
+            </div>
+
+            <p
+                id="roomHint"
+                class="room-hint hidden"
+            >
+                Kode room dari tautan sudah dimasukkan.
+                Isi nama lalu tekan Masuk Room.
+            </p>
+
+            <p
+                id="connectionStatus"
+                class="connection-status"
+            >
+                Menghubungkan ke server...
+            </p>
+        </div>
+    </section>
+
+    <section
+        id="waitingRoom"
+        class="hidden"
+    >
+        <div class="panel waiting-panel">
+            <div class="waiting-copy">
+                <span class="eyebrow">
+                    Lobby
+                </span>
+
+                <h2>
+                    Menunggu pemain
+                </h2>
+
+                <p id="waitingMessage">
+                    Bagikan kode room ini
+                    kepada temanmu.
+                </p>
+
+                <div class="room-code-card">
+                    <span>
+                        Kode room
+                    </span>
+
+                    <strong id="waitingRoomCode">
+                        ------
+                    </strong>
+
+                    <small>
+                        Bagikan kode atau link ini agar teman
+                        dapat masuk ke room yang sama.
+                    </small>
+
+                    <div class="room-share-actions">
+                        <button
+                            id="copyRoomLinkButton"
+                            class="secondary copy-room-link-button"
+                            onclick="copyRoomLink()"
+                        >
+                            Salin Link Room
+                        </button>
+                    </div>
+
+                    <p
+                        id="copyRoomFeedback"
+                        class="copy-room-feedback hidden"
+                    >
+                        Link room berhasil disalin.
+                    </p>
+                </div>
+
+                <div class="waiting-pulse">
+                    <span></span>
+                    Room terhubung
+                </div>
+            </div>
+
+            <div class="waiting-roster">
+                <div class="players-heading">
+                    <div>
+                        <span class="eyebrow">
+                            Pemain
+                        </span>
+
+                        <h3>
+                            Daftar pemain
+                        </h3>
+                    </div>
+
+                    <span
+                        id="waitingPlayerCount"
+                        class="count-badge"
+                    >
+                        0
+                    </span>
+                </div>
+
+                <div
+                    id="waitingPlayers"
+                    class="waiting-players"
+                ></div>
+
+                <div class="duration-control">
+                    <div class="duration-control-heading">
+                        <label for="raceDurationSelect">
+                            Durasi Race
+                        </label>
+
+                        <span>
+                            Host
+                        </span>
+                    </div>
+
+                    <select
+                        id="raceDurationSelect"
+                        class="race-duration-select"
+                        onchange="changeRaceDuration(this.value)"
+                        disabled
+                    >
+                        <option value="30">
+                            30 detik
+                        </option>
+
+                        <option
+                            value="60"
+                            selected
+                        >
+                            1 menit
+                        </option>
+
+                        <option value="90">
+                            1,5 menit
+                        </option>
+
+                        <option value="120">
+                            2 menit
+                        </option>
+                    </select>
+
+                    <p
+                        id="durationHelper"
+                        class="duration-helper"
+                    >
+                        Menunggu pengaturan durasi dari host.
+                    </p>
+                </div>
+
+                <div class="difficulty-control">
+                    <div class="difficulty-control-heading">
+                        <label for="raceDifficultySelect">
+                            Tingkat Kesulitan
+                        </label>
+
+                        <span>
+                            Host
+                        </span>
+                    </div>
+
+                    <select
+                        id="raceDifficultySelect"
+                        class="race-difficulty-select"
+                        onchange="changeRaceDifficulty(this.value)"
+                        disabled
+                    >
+                        <option value="EASY">
+                            Mudah
+                        </option>
+
+                        <option
+                            value="MEDIUM"
+                            selected
+                        >
+                            Sedang
+                        </option>
+
+                        <option value="HARD">
+                            Sulit
+                        </option>
+                    </select>
+
+                    <p
+                        id="difficultyHelper"
+                        class="difficulty-helper"
+                    >
+                        Menunggu pengaturan tingkat
+                        kesulitan dari host.
+                    </p>
+                </div>
+
+                <div class="waiting-actions">
+                    <button
+                        id="readyButton"
+                        class="secondary ready-wide"
+                        onclick="toggleReady()"
+                    >
+                        Saya Siap
+                    </button>
+
+                    <button
+                        id="waitingStartButton"
+                        class="start-wide hidden"
+                        onclick="startRace()"
+                    >
+                        Menunggu Semua Siap
+                    </button>
+
+                    <button
+                        id="leaveRoomWaitingButton"
+                        class="leave-room-button leave-room-wide"
+                        type="button"
+                        onclick="leaveRoom()"
+                    >
+                        Keluar Room
+                    </button>
+                </div>
+
+                <p
+                    id="readySummary"
+                    class="ready-summary"
+                >
+                    0 dari 0 pemain siap
+                </p>
+
+                <p
+                    id="guestWaitingText"
+                    class="guest-waiting hidden"
+                >
+                    Tandai dirimu siap,
+                    lalu tunggu host memulai permainan.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section
+        id="gameBox"
+        class="hidden"
+    >
+        <div class="game-layout">
+            <div class="main-column">
+                <section class="panel lobby-strip">
+                    <div>
+                        <span
+                            class="eyebrow"
+                            id="phaseLabel"
+                        >
+                            LOBBY
+                        </span>
+
+                        <h2 id="phaseTitle">
+                            Menunggu pemain siap
+                        </h2>
+
+                        <p id="statusText">
+                            Tekan siap jika kamu
+                            sudah siap berlomba.
+                        </p>
+                    </div>
+
+                    <div class="game-header-actions">
+                        <span class="room-chip">
+                            ROOM
+
+                            <strong id="gameRoomCode">
+                                ------
+                            </strong>
+                        </span>
+
+                        <span class="duration-chip">
+                            <span>
+                                Durasi
+                            </span>
+
+                            <strong id="gameDurationText">
+                                1 menit
+                            </strong>
+                        </span>
+
+                        <span class="difficulty-chip">
+                            <span>
+                                Kesulitan
+                            </span>
+
+                            <strong
+                                id="gameDifficultyText"
+                                data-difficulty="medium"
+                            >
+                                Sedang
+                            </strong>
+                        </span>
+
+                        <button
+                            class="secondary copy-link-small"
+                            onclick="copyRoomLink()"
+                        >
+                            Salin Link
+                        </button>
+
+                        <button
+                            id="leaveRoomGameButton"
+                            class="leave-room-button leave-room-compact"
+                            type="button"
+                            onclick="leaveRoom()"
+                        >
+                            Keluar
+                        </button>
+
+                        <button
+                            id="resetButton"
+                            class="secondary hidden"
+                            onclick="resetRace()"
+                        >
+                            Kembali ke Lobby
+                        </button>
+                    </div>
+                </section>
+
+                <section class="stats-grid">
+                    <article class="stat">
+                        <span>
+                            Waktu
+                        </span>
+
+                        <strong id="timeLeft">
+                            60
+                        </strong>
+
+                        <small>
+                            detik
+                        </small>
+                    </article>
+
+                    <article class="stat">
+                        <span>
+                            WPM
+                        </span>
+
+                        <strong id="myWpm">
+                            0
+                        </strong>
+
+                        <small>
+                            kata/menit
+                        </small>
+                    </article>
+
+                    <article class="stat">
+                        <span>
+                            Akurasi
+                        </span>
+
+                        <strong id="myAccuracy">
+                            100%
+                        </strong>
+
+                        <small>
+                            semua percobaan
+                        </small>
+                    </article>
+
+                    <article class="stat">
+                        <span>
+                            Salah
+                        </span>
+
+                        <strong id="myWrong">
+                            0
+                        </strong>
+
+                        <small>
+                            tidak dihapus
+                        </small>
+                    </article>
+                </section>
+
+                <section class="panel typing-panel">
+                    <div class="typing-heading">
+                        <div>
+                            <span class="eyebrow">
+                                Teks race
+                            </span>
+
+                            <h3>
+                                Ketik sampai waktu habis
+                            </h3>
+                        </div>
+
+                        <strong>
+                            <span id="myWords">
+                                0
+                            </span>
+
+                            kata
+                        </strong>
+                    </div>
+
+                    <div
+                        id="typingStage"
+                        class="typing-stage"
+                        onclick="focusTyping()"
+                    >
+                        <div
+                            id="textDisplay"
+                            class="text-display"
+                            aria-live="polite"
+                        ></div>
+
+                        <div
+                            id="focusHint"
+                            class="focus-hint"
+                        >
+                            Klik di sini lalu mulai mengetik
+                        </div>
+                    </div>
+
+                    <textarea
+                        id="typingInput"
+                        class="typing-capture"
+                        aria-label="Input mengetik"
+                        oninput="sendTyping()"
+                        disabled
+                    ></textarea>
+                </section>
+            </div>
+
+            <aside class="panel players-panel">
+                <div class="players-heading">
+                    <div>
+                        <span class="eyebrow">
+                            PEMAIN
+                        </span>
+
+                        <h3>
+                            Peringkat sementara
+                        </h3>
+                    </div>
+
+                    <span
+                        id="playerCount"
+                        class="count-badge"
+                    >
+                        0
+                    </span>
+                </div>
+
+                <div id="playersList"></div>
+
+                <div
+                    id="winnerCard"
+                    class="winner-card hidden"
+                >
+                    <span>
+                        Pemenang
+                    </span>
+
+                    <strong id="winnerText"></strong>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section
+        id="leaderboardSection"
+        class="panel leaderboard-panel hidden"
+    >
+        <div class="leaderboard-heading">
+            <div>
+                <span class="eyebrow">
+                    Leaderboard
+                </span>
+
+                <h2>
+                    Peringkat pemain
+                </h2>
+
+                <p>
+                    Hasil dihitung dari seluruh ronde
+                    yang selesai di room ini.
+                </p>
+            </div>
+
+            <span
+                id="leaderboardCount"
+                class="count-badge"
+            >
+                0
+            </span>
+        </div>
+
+        <div
+            id="leaderboardEmpty"
+            class="leaderboard-empty"
+        >
+            Leaderboard akan tampil setelah
+            ronde pertama selesai.
+        </div>
+
+        <div
+            id="leaderboardList"
+            class="leaderboard-list"
+        ></div>
+    </section>
+
+    <section
+        id="historySection"
+        class="panel history-panel hidden"
+    >
+        <div class="history-heading">
+            <div>
+                <span class="eyebrow">
+                    Riwayat
+                </span>
+
+                <h2>
+                    Hasil pertandingan
+                </h2>
+
+                <p>
+                    Menampilkan hasil ronde yang telah
+                    selesai di room ini.
+                </p>
+            </div>
+
+            <span
+                id="historyCount"
+                class="count-badge"
+            >
+                0
+            </span>
+        </div>
+
+        <div
+            id="historyEmpty"
+            class="history-empty"
+        >
+            Belum ada pertandingan yang selesai
+            di room ini.
+        </div>
+
+        <div
+            id="matchHistoryList"
+            class="match-history-list"
+        ></div>
+    </section>
+</main>
+
+<div
+    id="countdownOverlay"
+    class="countdown-overlay hidden"
+>
+    <span>
+        Race dimulai dalam
+    </span>
+
+    <strong id="countdownNumber">
+        3
+    </strong>
+</div>
+
+<script src="script.js?v=12"></script>
+<script src="history.js?v=2"></script>
+<script src="leaderboard.js?v=2"></script>
+<script src="duration.js?v=1"></script>
+<script src="difficulty.js?v=1"></script>
+<script src="sound.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+.difficulty-control {
+    margin-top: 12px;
+    padding: 16px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 15px;
+
+    background:
+        rgba(0, 0, 0, 0.11);
+}
+
+.difficulty-control-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.difficulty-control-heading label {
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.difficulty-control-heading span {
+    color: var(--primary);
+
+    font-size: 9px;
+    font-weight: 800;
+
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.race-difficulty-select {
+    width: 100%;
+    padding: 12px 14px;
+
+    border-radius: 12px;
+
+    font-family:
+        "DM Mono",
+        monospace;
+
+    font-weight: 500;
+}
+
+.race-difficulty-select:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.difficulty-helper {
+    margin: 9px 0 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.difficulty-helper.host-difficulty-helper {
+    color: var(--success);
+}
+
+.difficulty-chip {
+    display: grid;
+    gap: 2px;
+
+    padding: 9px 12px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 12px;
+
+    background:
+        var(--panel-strong);
+}
+
+.difficulty-chip > span {
+    color: var(--muted);
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.difficulty-chip strong {
+    color: var(--primary);
+
+    font-family:
+        "DM Mono",
+        monospace;
+
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.difficulty-chip strong[data-difficulty="easy"] {
+    color: var(--success);
+}
+
+.difficulty-chip strong[data-difficulty="hard"] {
+    color: var(--danger);
+}
+
+@media (max-width: 700px) {
+    .difficulty-control-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .difficulty-chip {
+        width: 100%;
+    }
+}

@@ -1,0 +1,136 @@
+.topbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sound-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 8px 10px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 14px;
+
+    background:
+        rgba(0, 0, 0, 0.1);
+}
+
+.sound-toggle-button {
+    min-width: 112px;
+    padding: 10px 13px;
+
+    color: #062218;
+    background: var(--success);
+
+    font-size: 10px;
+}
+
+.sound-toggle-button.sound-off {
+    color: var(--text);
+    background: var(--panel-strong);
+
+    border:
+        1px solid
+        var(--border);
+}
+
+.sound-volume-group {
+    display: grid;
+    gap: 3px;
+    min-width: 110px;
+}
+
+.sound-volume-group label {
+    color: var(--muted);
+
+    font-size: 8px;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.sound-volume-range {
+    width: 110px;
+    height: 4px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 999px;
+
+    background:
+        var(--panel-strong);
+
+    accent-color:
+        var(--primary);
+
+    cursor: pointer;
+}
+
+.sound-volume-range:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.sound-status-text {
+    color: var(--muted);
+    font-size: 8px;
+    white-space: nowrap;
+}
+
+@media (max-width: 850px) {
+    .topbar {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .topbar-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .theme-picker {
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 620px) {
+    .topbar {
+        flex-direction: column;
+    }
+
+    .topbar-controls,
+    .sound-control,
+    .theme-picker,
+    .theme-picker select {
+        width: 100%;
+    }
+
+    .sound-control {
+        display: grid;
+
+        grid-template-columns:
+            auto
+            1fr;
+    }
+
+    .sound-volume-group {
+        min-width: 0;
+    }
+
+    .sound-volume-range {
+        width: 100%;
+    }
+
+    .sound-status-text {
+        grid-column:
+            1 / -1;
+    }
+}
